@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }} - وبلاگ من{% endblock %}
+
+{% block content %}
+    <article>
+        <h1 style="color: #2d3748; margin-bottom: 10px;">{{ post.title }}</h1>
+        <div class="post-meta">📅 {{ post.created_at|date:"Y/m/d H:i" }}</div>
+        <div class="post-content" style="margin-top: 25px; font-size: 1.1rem;">
+            {{ post.content|linebreaks }}
+        </div>
+        <a href="{% url 'home' %}" class="btn" style="margin-top: 30px;">← بازگشت به صفحه اصلی</a>
+    </article>
+{% endblock %}
