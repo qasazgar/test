@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}صفحه اصلی - وبلاگ من{% endblock %}
+
+{% block content %}
+    <h2 style="margin-bottom: 25px; color: #2d3748;">آخرین پست‌ها</h2>
+    
+    {% if posts %}
+        {% for post in posts %}
+            <div class="post-card">
+                <h2><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h2>
+                <div class="post-meta">📅 {{ post.created_at|date:"Y/m/d H:i" }}</div>
+                <div class="post-content">
+                    {{ post.content|truncatewords:30 }}
+                </div>
+                <a href="{% url 'post_detail' post.pk %}" class="btn">ادامه مطلب</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p style="text-align: center; color: #718096; padding: 40px;">
+            هنوز پستی منتشر نشده است. از پنل مدیریت پست اضافه کنید.
+        </p>
+    {% endif %}
+{% endblock %}

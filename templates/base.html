@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}سایت من{% endblock %}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Tahoma', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            direction: rtl;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: rgba(255,255,255,0.95);
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 {
+            color: #5a67d8;
+            font-size: 1.8rem;
+        }
+        header a {
+            color: #5a67d8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .content {
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .post-card {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 20px 0;
+        }
+        .post-card:last-child {
+            border-bottom: none;
+        }
+        .post-card h2 a {
+            color: #2d3748;
+            text-decoration: none;
+            font-size: 1.4rem;
+        }
+        .post-card h2 a:hover {
+            color: #5a67d8;
+        }
+        .post-meta {
+            color: #718096;
+            font-size: 0.9rem;
+            margin: 8px 0;
+        }
+        .post-content {
+            color: #4a5568;
+            line-height: 1.8;
+            margin-top: 10px;
+        }
+        .btn {
+            display: inline-block;
+            background: #5a67d8;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #4c51bf;
+        }
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><a href="{% url 'home' %}">📝 وبلاگ من</a></h1>
+            <a href="/admin/">پنل مدیریت</a>
+        </header>
+        <div class="content">
+            {% block content %}{% endblock %}
+        </div>
+        <footer>
+            ساخته شده با Django ❤️
+        </footer>
+    </div>
+</body>
+</html>
