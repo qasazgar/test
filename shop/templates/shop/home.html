@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خانه Page 05 - Glowing - Beauty &amp; Cosmetics Shop</title>
+
+  <!-- Google Font: Urbanist -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Urbanist', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              DEFAULT: '#4e7661',
+              dark: '#3d5e4d',
+              light: '#64927a',
+            },
+            obsidian: '#0f1011',
+            surfaceDark: '#17191b',
+            surfaceBorder: '#26292c',
+            cream: '#f8f7f4',
+          },
+          letterSpacing: {
+            widestPlus: '0.18em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Smooth custom scrollbars & transitions */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Urbanist', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Hero slide transitions */
+    .hero-slide {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.85s ease-in-out;
+    }
+    .hero-slide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .hero-slide .hero-animate-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease 0.25s, transform 0.75s ease 0.25s;
+    }
+    .hero-slide .hero-animate-down {
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: opacity 0.75s ease 0.1s, transform 0.75s ease 0.1s;
+    }
+    .hero-slide.active .hero-animate-up,
+    .hero-slide.active .hero-animate-down {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mega menu hover animation */
+    .nav-dropdown:hover .mega-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .mega-menu {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Product card hover actions */
+    .product-card:hover .product-actions {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .product-actions {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .product-card:hover .product-img {
+      transform: scale(1.06);
+    }
+
+    /* Sonner-style Toast Animation */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(10px) scale(0.96); }
+    }
+    .toast-enter { animation: toastIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .toast-exit { animation: toastOut 0.22s ease forwards; }
+
+    /* Off-canvas transitions */
+    .drawer-panel {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .backdrop-fade {
+      transition: opacity 0.3s ease;
+    }
+  
+  /* RTL support for Persian */
+  [dir="rtl"] body { direction: rtl; text-align: right; }
+  [dir="rtl"] .mega-menu { left: auto; right: 0; }
+  [dir="rtl"] .nav-dropdown:hover .mega-menu { transform: translateY(0); }
+  [dir="rtl"] #cart-panel { left: 0; right: auto; transform: translateX(-100%); }
+  [dir="rtl"] #cart-panel.translate-x-full { transform: translateX(-100%); }
+  [dir="rtl"] #cart-panel:not(.translate-x-full) { transform: translateX(0); }
+  [dir="rtl"] #mobile-menu-panel { left: auto; right: 0; transform: translateX(100%); }
+  [dir="rtl"] #mobile-menu-panel.-translate-x-full { transform: translateX(100%); }
+  [dir="rtl"] #mobile-menu-panel:not(.-translate-x-full) { transform: translateX(0); }
+  [dir="rtl"] .hero-slide .max-w-xl { text-align: right; }
+  [dir="rtl"] #toast-container { left: 1.25rem; right: auto; }
+
+  </style>
+</head>
+<body class="bg-white text-neutral-900 dark:bg-obsidian dark:text-neutral-100 antialiased selection:bg-primary selection:text-white">
+
+  <!-- ==================== HEADER ==================== -->
+  <header id="header" class="sticky top-0 z-40 w-full transition-shadow duration-300">
+    <!-- Topbar Announcement -->
+    <div class="bg-primary text-white text-center py-2.5 px-4">
+      <p class="text-xs sm:text-[13px] font-bold tracking-[0.12em] uppercase">
+        ارسال رایگان برای سفارش‌های بالای ۵۰ دلار
+      </p>
+    </div>
+
+    <!-- Main Sticky Navbar -->
+    <div class="bg-white/95 dark:bg-obsidian/95 backdrop-blur-md border-b border-neutral-200 dark:border-surfaceBorder">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-[76px] flex items-center justify-between">
+
+        <!-- Mobile Left: Hamburger Menu -->
+        <div class="flex xl:hidden items-center w-24">
+          <button onclick="openMobileMenu()" class="p-2 -ml-2 text-neutral-900 dark:text-white hover:text-primary transition-colors" aria-label="Toggle Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Desktop Left: Search & Primary Nav -->
+        <div class="hidden xl:flex items-center justify-between w-[42%]">
+          <!-- Search Trigger -->
+          <button onclick="openSearch()" class="flex items-center gap-2 text-sm font-medium text-neutral-800 dark:text-neutral-200 hover:text-primary dark:hover:text-primary-light transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+            </svg>
+            <span>جستجو</span>
+          </button>
+
+          <!-- Left Navigation Links -->
+          <nav class="flex items-center gap-7">
+            <!-- خانه Dropdown -->
+            <div class="relative nav-dropdown py-6">
+              <a href="#hero" class="flex items-center gap-1 text-[13px] font-semibold uppercase tracking-[0.12em] text-neutral-900 dark:text-white hover:text-primary transition-colors">
+                خانه
+                <svg class="w-3.5 h-3.5 opacity-60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </a>
+              <div class="mega-menu absolute left-0 top-full w-72 bg-white dark:bg-surfaceDark border border-neutral-200 dark:border-surfaceBorder shadow-2xl rounded-xl p-6 grid grid-cols-2 gap-4">
+                <div>
+                  <h6 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3">Group 1</h6>
+                  <ul class="space-y-2 text-sm">
+                    <li><a href="#hero" class="hover:text-primary transition-colors">خانه 01</a></li>
+                    <li><a href="#hero" class="hover:text-primary transition-colors">خانه 02</a></li>
+                    <li><a href="#hero" class="hover:text-primary transition-colors">خانه 03</a></li>
+                    <li><a href="#hero" class="hover:text-primary transition-colors">خانه 04</a></li>
+                    <li><a href="#hero" class="text-primary font-semibold">خانه 05 (Current)</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <h6 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3">Group 2</h6>
+                  <ul class="space-y-2 text-sm">
+                    <li><a href="#hero" class="hover:text-primary transition-colors">خانه 06</a></li>
+                    <li><a href="#hero" class="hover:text-primary transition-colors">خانه 07</a></li>
+                    <li><a href="#hero" class="hover:text-primary transition-colors">خانه 08</a></li>
+                    <li><a href="#hero" class="hover:text-primary transition-colors">خانه 09</a></li>
+                    <li><a href="#hero" class="hover:text-primary transition-colors">خانه 10</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Shop Mega Menu -->
+            <div class="relative nav-dropdown py-6">
+              <a href="#bestsellers" class="flex items-center gap-1 text-[13px] font-semibold uppercase tracking-[0.12em] text-neutral-900 dark:text-white hover:text-primary transition-colors">
+                Shop
+                <svg class="w-3.5 h-3.5 opacity-60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </a>
+              <div class="mega-menu absolute -left-24 top-full w-[620px] bg-white dark:bg-surfaceDark border border-neutral-200 dark:border-surfaceBorder shadow-2xl rounded-xl p-7 grid grid-cols-3 gap-6">
+                <div>
+                  <h6 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3">دسته‌بندی‌ها</h6>
+                  <ul class="space-y-2.5 text-sm">
+                    <li><a href="#bestsellers" onclick="filterProducts('cleansers')" class="hover:text-primary transition-colors">پاک‌کننده‌ها</a></li>
+                    <li><a href="#bestsellers" onclick="filterProducts('serums')" class="hover:text-primary transition-colors">سرم‌ها</a></li>
+                    <li><a href="#bestsellers" onclick="filterProducts('moisturizers')" class="hover:text-primary transition-colors">مرطوب‌کننده‌ها</a></li>
+                    <li><a href="#bestsellers" onclick="filterProducts('eye-care')" class="hover:text-primary transition-colors">مراقبت از چشم</a></li>
+                    <li><a href="#bestsellers" onclick="filterProducts('body-care')" class="hover:text-primary transition-colors">مراقبت بدن</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <h6 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3">Collections</h6>
+                  <ul class="space-y-2.5 text-sm">
+                    <li><a href="#bestsellers" class="hover:text-primary transition-colors">Bestsellers</a></li>
+                    <li><a href="#promo-banners" class="hover:text-primary transition-colors">Mountain Pine</a></li>
+                    <li><a href="#hero" class="hover:text-primary transition-colors">The Pearl Glow</a></li>
+                    <li><a href="#bestsellers" class="hover:text-primary transition-colors">Gift Sets</a></li>
+                  </ul>
+                </div>
+                <div class="relative rounded-lg overflow-hidden group h-44">
+                  <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=400&q=80" alt="Special Offer" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent p-4 flex flex-col justify-end text-white">
+                    <p class="text-[11px] uppercase tracking-widest font-semibold opacity-90">مجموعه جدید</p>
+                    <p class="text-lg font-bold leading-tight mt-1">Special Offer</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pages Dropdown -->
+            <div class="relative nav-dropdown py-6">
+              <a href="#features" class="flex items-center gap-1 text-[13px] font-semibold uppercase tracking-[0.12em] text-neutral-900 dark:text-white hover:text-primary transition-colors">
+                Pages
+                <svg class="w-3.5 h-3.5 opacity-60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </a>
+              <div class="mega-menu absolute left-0 top-full w-48 bg-white dark:bg-surfaceDark border border-neutral-200 dark:border-surfaceBorder shadow-2xl rounded-xl p-5">
+                <ul class="space-y-2.5 text-sm">
+                  <li><a href="#categories" class="hover:text-primary transition-colors block">خرید بر اساس دسته‌بندی</a></li>
+                  <li><a href="#promo-banners" class="hover:text-primary transition-colors block">تخفیف‌ها</a></li>
+                  <li><a href="#features" class="hover:text-primary transition-colors block">چرا گلویینگ</a></li>
+                  <li><a href="#newsletter" class="hover:text-primary transition-colors block">خبرنامه</a></li>
+                  <li><a href="#footer" class="hover:text-primary transition-colors block">Contact &amp; Store</a></li>
+                </ul>
+              </div>
+            </div>
+          </nav>
+        </div>
+
+        <!-- Center: GLOWING Wordmark Logo -->
+        <div class="flex items-center justify-center">
+          <a href="#" class="text-2xl sm:text-[26px] font-bold tracking-[0.22em] text-neutral-900 dark:text-white uppercase hover:opacity-80 transition-opacity">
+            Glowing
+          </a>
+        </div>
+
+        <!-- Desktop Right: Nav Links + Action Icons -->
+        <div class="hidden xl:flex items-center justify-between w-[42%]">
+          <nav class="flex items-center gap-7">
+            <a href="#promo-banners" class="text-[13px] font-semibold uppercase tracking-[0.12em] text-neutral-900 dark:text-white hover:text-primary transition-colors">بخش‌ها</a>
+            <a href="#footer" class="text-[13px] font-semibold uppercase tracking-[0.12em] text-neutral-900 dark:text-white hover:text-primary transition-colors">مستندات</a>
+          </nav>
+
+          <!-- Action Icons -->
+          <div class="flex items-center gap-5">
+            <!-- Account / ورود -->
+            <button onclick="openAuthModal()" class="p-1.5 text-neutral-800 dark:text-neutral-200 hover:text-primary transition-colors" title="ورود">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4" />
+                <path stroke-linecap="round" d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+              </svg>
+            </button>
+
+            <!-- Wishlist Icon + Badge -->
+            <button onclick="showToast('You have ' + wishlist.length + ' item(s) in your wishlist.', 'info')" class="relative p-1.5 text-neutral-800 dark:text-neutral-200 hover:text-primary transition-colors" title="Wishlist">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
+              </svg>
+              <span id="wishlist-badge" class="absolute -top-0.5 -right-1 w-[18px] h-[18px] rounded-full bg-primary text-white text-[10px] font-bold flex items-center justify-center">0</span>
+            </button>
+
+            <!-- Cart Icon + Badge -->
+            <button onclick="openCart()" class="relative p-1.5 text-neutral-800 dark:text-neutral-200 hover:text-primary transition-colors" title="Shopping Cart">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+              </svg>
+              <span id="cart-badge" class="absolute -top-0.5 -right-1 w-[18px] h-[18px] rounded-full bg-primary text-white text-[10px] font-bold flex items-center justify-center">2</span>
+            </button>
+
+            <!-- Theme Switcher Dropdown -->
+            <div class="relative">
+              <button onclick="toggleThemeMenu(event)" class="w-9 h-9 rounded-full border border-neutral-300 dark:border-surfaceBorder flex items-center justify-center text-primary hover:bg-neutral-100 dark:hover:bg-surfaceDark transition-colors" aria-label="Toggle Theme">
+                <svg id="theme-icon-desktop" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                </svg>
+              </button>
+              <div id="theme-menu" class="hidden absolute right-0 mt-2 w-36 bg-white dark:bg-surfaceDark border border-neutral-200 dark:border-surfaceBorder rounded-xl shadow-xl py-1.5 z-50">
+                <button onclick="setTheme('light')" class="w-full px-4 py-2 text-sm text-left flex items-center gap-2.5 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
+                  <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                  Light
+                </button>
+                <button onclick="setTheme('dark')" class="w-full px-4 py-2 text-sm text-left flex items-center gap-2.5 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
+                  <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+                  Dark
+                </button>
+                <button onclick="setTheme('auto')" class="w-full px-4 py-2 text-sm text-left flex items-center gap-2.5 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
+                  <svg class="w-4 h-4 text-neutral-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+                  Auto
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Right: Search, Cart & Theme Toggle -->
+        <div class="flex xl:hidden items-center justify-end gap-2.5 w-24">
+          <button onclick="openSearch()" class="p-1.5 text-neutral-800 dark:text-white" aria-label="Search">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+          </button>
+          <button onclick="openCart()" class="relative p-1.5 text-neutral-800 dark:text-white" aria-label="Cart">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/></svg>
+            <span id="cart-badge-mobile" class="absolute -top-0.5 -right-1 w-[16px] h-[16px] rounded-full bg-primary text-white text-[9px] font-bold flex items-center justify-center">2</span>
+          </button>
+          <button onclick="cycleTheme()" class="p-1.5 text-primary" aria-label="Toggle Theme">
+            <svg id="theme-icon-mobile" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SLIDER (HERO HEADER 05) ==================== -->
+  <section id="hero" class="relative w-full h-[78vh] min-h-[540px] max-h-[820px] overflow-hidden bg-neutral-100 dark:bg-[#141618]">
+    <!-- Slide 1 -->
+    <div class="hero-slide active absolute inset-0 w-full h-full flex items-center">
+      <!-- Background Image -->
+      <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=1920&q=85"
+           alt="مجموعه جدید Skincare"
+           class="absolute inset-0 w-full h-full object-cover object-center" />
+      <!-- Adaptive Overlay for Readability -->
+      <div class="absolute inset-0 bg-gradient-to-r from-white/90 via-white/55 to-transparent dark:from-obsidian/90 dark:via-obsidian/60 dark:to-transparent"></div>
+
+      <div class="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-16">
+        <div class="max-w-xl">
+          <p class="hero-animate-down text-primary text-lg sm:text-xl font-semibold mb-4 tracking-wide">
+            مجموعه جدید
+          </p>
+          <h1 class="hero-animate-down text-4xl sm:text-6xl lg:text-[68px] font-semibold leading-[1.08] tracking-tight text-neutral-900 dark:text-white mb-8">
+            پوستی که می‌خواهید<br />را به دست آورید
+          </h1>
+          <a href="#bestsellers" class="hero-animate-up inline-flex items-center gap-3 pb-2 border-b-2 border-neutral-900 dark:border-white text-neutral-900 dark:text-white font-semibold text-base hover:text-primary hover:border-primary dark:hover:text-primary-light dark:hover:border-primary-light transition-colors group">
+            همین حالا کشف کنید
+            <svg class="w-5 h-5 transform group-hover:translate-x-1.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="hero-slide absolute inset-0 w-full h-full flex items-center">
+      <!-- Background Image -->
+      <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=1920&q=85"
+           alt="The Pearl Glow Skincare"
+           class="absolute inset-0 w-full h-full object-cover object-center" />
+      <!-- Adaptive Overlay for Readability -->
+      <div class="absolute inset-0 bg-gradient-to-r from-white/90 via-white/55 to-transparent dark:from-obsidian/90 dark:via-obsidian/60 dark:to-transparent"></div>
+
+      <div class="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-16">
+        <div class="max-w-xl">
+          <p class="hero-animate-down text-primary text-lg sm:text-xl font-semibold mb-4 tracking-wide">
+            The pearl glow
+          </p>
+          <h2 class="hero-animate-down text-4xl sm:text-6xl lg:text-[68px] font-semibold leading-[1.08] tracking-tight text-neutral-900 dark:text-white mb-8">
+            درخشش را به<br />پوست خود هدیه دهید
+          </h2>
+          <a href="#bestsellers" class="hero-animate-up inline-flex items-center gap-3 pb-2 border-b-2 border-neutral-900 dark:border-white text-neutral-900 dark:text-white font-semibold text-base hover:text-primary hover:border-primary dark:hover:text-primary-light dark:hover:border-primary-light transition-colors group">
+            همین حالا کشف کنید
+            <svg class="w-5 h-5 transform group-hover:translate-x-1.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slider Dots -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3">
+      <button onclick="goToSlide(0)" class="hero-dot w-8 h-1.5 rounded-full bg-primary transition-all duration-300" aria-label="Slide 1"></button>
+      <button onclick="goToSlide(1)" class="hero-dot w-2.5 h-1.5 rounded-full bg-neutral-400/70 hover:bg-primary/70 transition-all duration-300" aria-label="Slide 2"></button>
+    </div>
+
+    <!-- Slider Arrows (Desktop) -->
+    <button onclick="prevSlide()" class="hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/80 dark:bg-obsidian/70 hover:bg-primary hover:text-white text-neutral-900 dark:text-white items-center justify-center backdrop-blur transition-colors shadow-lg" aria-label="Previous Slide">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <button onclick="nextSlide()" class="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/80 dark:bg-obsidian/70 hover:bg-primary hover:text-white text-neutral-900 dark:text-white items-center justify-center backdrop-blur transition-colors shadow-lg" aria-label="Next Slide">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </section>
+
+  <!-- ==================== SHOP BY CATEGORY ==================== -->
+  <section id="categories" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-24">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <p class="text-primary text-xs font-bold uppercase tracking-[0.16em] mb-2">انتخاب‌های ویژه</p>
+        <h2 class="text-3xl sm:text-4xl font-semibold text-neutral-900 dark:text-white">خرید بر اساس دسته‌بندی</h2>
+      </div>
+      <a href="#bestsellers" onclick="filterProducts('all')" class="text-sm font-semibold text-neutral-600 dark:text-neutral-300 hover:text-primary inline-flex items-center gap-1.5 transition-colors">
+        مشاهده همه دسته‌ها
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 sm:gap-6">
+      <!-- Category Cards -->
+      <button onclick="filterProducts('cleansers'); document.getElementById('bestsellers').scrollIntoView();" class="group text-left">
+        <div class="aspect-[4/5] rounded-xl overflow-hidden bg-neutral-100 dark:bg-surfaceDark mb-3">
+          <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=500&q=80" alt="پاک‌کننده‌ها" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        </div>
+        <h3 class="font-semibold text-base text-neutral-900 dark:text-white group-hover:text-primary transition-colors">پاک‌کننده‌ها</h3>
+        <p class="text-xs text-neutral-500 mt-0.5">14 Products</p>
+      </button>
+
+      <button onclick="filterProducts('serums'); document.getElementById('bestsellers').scrollIntoView();" class="group text-left">
+        <div class="aspect-[4/5] rounded-xl overflow-hidden bg-neutral-100 dark:bg-surfaceDark mb-3">
+          <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80" alt="سرم‌ها" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        </div>
+        <h3 class="font-semibold text-base text-neutral-900 dark:text-white group-hover:text-primary transition-colors">سرم‌ها</h3>
+        <p class="text-xs text-neutral-500 mt-0.5">18 Products</p>
+      </button>
+
+      <button onclick="filterProducts('moisturizers'); document.getElementById('bestsellers').scrollIntoView();" class="group text-left">
+        <div class="aspect-[4/5] rounded-xl overflow-hidden bg-neutral-100 dark:bg-surfaceDark mb-3">
+          <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=500&q=80" alt="مرطوب‌کننده‌ها" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        </div>
+        <h3 class="font-semibold text-base text-neutral-900 dark:text-white group-hover:text-primary transition-colors">مرطوب‌کننده‌ها</h3>
+        <p class="text-xs text-neutral-500 mt-0.5">12 Products</p>
+      </button>
+
+      <button onclick="filterProducts('eye-care'); document.getElementById('bestsellers').scrollIntoView();" class="group text-left">
+        <div class="aspect-[4/5] rounded-xl overflow-hidden bg-neutral-100 dark:bg-surfaceDark mb-3">
+          <img src="https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?auto=format&fit=crop&w=500&q=80" alt="مراقبت از چشم" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        </div>
+        <h3 class="font-semibold text-base text-neutral-900 dark:text-white group-hover:text-primary transition-colors">مراقبت از چشم</h3>
+        <p class="text-xs text-neutral-500 mt-0.5">9 Products</p>
+      </button>
+
+      <button onclick="filterProducts('body-care'); document.getElementById('bestsellers').scrollIntoView();" class="group text-left col-span-2 sm:col-span-1">
+        <div class="aspect-[4/5] rounded-xl overflow-hidden bg-neutral-100 dark:bg-surfaceDark mb-3">
+          <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80" alt="مراقبت بدن" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        </div>
+        <h3 class="font-semibold text-base text-neutral-900 dark:text-white group-hover:text-primary transition-colors">مراقبت بدن</h3>
+        <p class="text-xs text-neutral-500 mt-0.5">16 Products</p>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== BESTSELLERS PRODUCT GRID ==================== -->
+  <section id="bestsellers" class="bg-cream dark:bg-[#141618] py-16 sm:py-24">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <p class="text-primary text-xs font-bold uppercase tracking-[0.16em] mb-2">محبوب مشتریان</p>
+        <h2 class="text-3xl sm:text-4xl font-semibold text-neutral-900 dark:text-white mb-6">پرفروش‌ترین‌ها</h2>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3" id="category-tabs">
+          <button onclick="filterProducts('all')" data-cat="all" class="cat-tab px-5 py-2 rounded-full text-sm font-semibold bg-primary text-white transition-colors">همه</button>
+          <button onclick="filterProducts('serums')" data-cat="serums" class="cat-tab px-5 py-2 rounded-full text-sm font-semibold text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-surfaceDark transition-colors">سرم‌ها</button>
+          <button onclick="filterProducts('cleansers')" data-cat="cleansers" class="cat-tab px-5 py-2 rounded-full text-sm font-semibold text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-surfaceDark transition-colors">پاک‌کننده‌ها</button>
+          <button onclick="filterProducts('moisturizers')" data-cat="moisturizers" class="cat-tab px-5 py-2 rounded-full text-sm font-semibold text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-surfaceDark transition-colors">مرطوب‌کننده‌ها</button>
+          <button onclick="filterProducts('eye-care')" data-cat="eye-care" class="cat-tab px-5 py-2 rounded-full text-sm font-semibold text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-surfaceDark transition-colors">مراقبت از چشم</button>
+          <button onclick="filterProducts('body-care')" data-cat="body-care" class="cat-tab px-5 py-2 rounded-full text-sm font-semibold text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-surfaceDark transition-colors">مراقبت بدن</button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SPLIT PROMOTIONAL BANNERS ==================== -->
+  <section id="promo-banners" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-24">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+      <!-- Banner 1 -->
+      <div class="relative h-[360px] sm:h-[420px] rounded-2xl overflow-hidden group">
+        <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=900&q=80" alt="Mountain Pine Collection" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-8 sm:p-10 flex flex-col justify-end text-white">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-primary-light mb-2">مجموعه جدید</p>
+          <h3 class="text-3xl sm:text-4xl font-semibold mb-3">مجموعه کاج کوهی</h3>
+          <p class="text-sm text-neutral-200 max-w-sm mb-5">ساخته‌شده با مواد طبیعی و غیرسمی، مناسب برای همه.</p>
+          <a href="#bestsellers" class="w-fit px-6 py-2.5 rounded-full bg-white text-neutral-900 text-sm font-semibold hover:bg-primary hover:text-white transition-colors">خرید کنید</a>
+        </div>
+      </div>
+
+      <!-- Banner 2 -->
+      <div class="relative h-[360px] sm:h-[420px] rounded-2xl overflow-hidden group">
+        <img src="https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=900&q=80" alt="25% Off Everything" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-8 sm:p-10 flex flex-col justify-end text-white">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-primary-light mb-2">پیشنهاد محدود</p>
+          <h3 class="text-3xl sm:text-4xl font-semibold mb-3">۲۵٪ تخفیف<br />همه محصولات</h3>
+          <p class="text-sm text-neutral-200 max-w-sm mb-5">محصولاتی برای تمام انواع پوست و رنگ‌ها.</p>
+          <a href="#bestsellers" class="w-fit px-6 py-2.5 rounded-full bg-primary text-white text-sm font-semibold hover:bg-primary-light transition-colors">خرید حراج</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURES / WHY GLOWING ==================== -->
+  <section id="features" class="border-t border-b border-neutral-200 dark:border-surfaceBorder py-16 sm:py-20">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="text-center mb-12">
+        <h2 class="text-2xl sm:text-3xl font-semibold text-neutral-900 dark:text-white">چون شما به وقت برای خودتان نیاز دارید</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Feature 1 -->
+        <div class="text-center px-4">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-1.5">ارسال رایگان</h3>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400">ارسال رایگان for orders over $50</p>
+        </div>
+        <!-- Feature 2 -->
+        <div class="text-center px-4">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-1.5">بازگشت آسان</h3>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400">تا ۳۰ روز امکان تعویض</p>
+        </div>
+        <!-- Feature 3 -->
+        <div class="text-center px-4">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20.25c4.97 0 9-3.694 9-8.25s-4.03-8.25-9-8.25S3 7.444 3 12c0 2.104.859 4.023 2.273 5.48.432.447.74 1.04.586 1.641a4.483 4.483 0 01-.923 1.785A5.969 5.969 0 006 21c1.282 0 2.47-.402 3.445-1.087.81.22 1.668.337 2.555.337z"/></svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-1.5">پشتیبانی آنلاین</h3>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400">۲۴ ساعته، ۷ روز هفته</p>
+        </div>
+        <!-- Feature 4 -->
+        <div class="text-center px-4">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/></svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-1.5">پرداخت انعطاف‌پذیر</h3>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400">پرداخت با کارت‌های مختلف</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== NEWSLETTER ==================== -->
+  <section id="newsletter" class="bg-cream dark:bg-[#141618] py-16 sm:py-24">
+    <div class="max-w-xl mx-auto px-4 text-center">
+      <p class="text-primary text-xs font-bold uppercase tracking-[0.16em] mb-2">به‌روز بمانید</p>
+      <h2 class="text-3xl sm:text-4xl font-semibold text-neutral-900 dark:text-white mb-3">از پوست خود مراقبت کنید،<br />از زیبایی‌تان مراقبت کنید</h2>
+      <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-8">محصولات جدید، نکات مراقبتی و اخبار را در ایمیل دریافت کنید.</p>
+      <form onsubmit="handleخبرنامه(event)" class="flex flex-col sm:flex-row gap-3">
+        <input id="newsletter-email" type="email" required placeholder="ایمیل خود را وارد کنید"
+               class="flex-1 px-5 py-3.5 rounded-full bg-white dark:bg-surfaceDark border border-neutral-300 dark:border-surfaceBorder text-sm focus:outline-none focus:border-primary" />
+        <button type="submit" class="px-8 py-3.5 rounded-full bg-primary hover:bg-primary-light text-white text-sm font-semibold tracking-wide transition-colors">
+          عضویت
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="footer" class="bg-white dark:bg-obsidian border-t border-neutral-200 dark:border-surfaceBorder pt-16 pb-10">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-neutral-200 dark:border-surfaceBorder">
+        <div>
+          <h3 class="text-xl font-bold tracking-[0.2em] uppercase mb-4">Glowing</h3>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed mb-4">
+            Clean, botanical-powered skincare designed for radiant, healthy skin every single day.
+          </p>
+          <p class="text-sm font-semibold text-neutral-900 dark:text-white">+1 (391) 035-2568</p>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400">hello@glowing-beauty.com</p>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-wider mb-4">لینک‌های مفید</h4>
+          <ul class="space-y-2.5 text-sm text-neutral-500 dark:text-neutral-400">
+            <li><a href="#bestsellers" class="hover:text-primary transition-colors">محصولات جدید</a></li>
+            <li><a href="#bestsellers" class="hover:text-primary transition-colors">پرفروش‌ها</a></li>
+            <li><a href="#promo-banners" class="hover:text-primary transition-colors">پکیج و تخفیف</a></li>
+            <li><a href="#categories" class="hover:text-primary transition-colors">کارت هدیه</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-wider mb-4">اطلاعات</h4>
+          <ul class="space-y-2.5 text-sm text-neutral-500 dark:text-neutral-400">
+            <li><a href="#features" class="hover:text-primary transition-colors">شروع بازگشت کالا</a></li>
+            <li><a href="#footer" class="hover:text-primary transition-colors">تماس با ما</a></li>
+            <li><a href="#features" class="hover:text-primary transition-colors">سوالات ارسال</a></li>
+            <li><a href="#footer" class="hover:text-primary transition-colors">قوانین و شرایط</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-wider mb-4">ساعات فروشگاه</h4>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-2">شنبه تا پنج‌شنبه: ۰۸:۳۰ – ۲۰:۰۰</p>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-4">جمعه: ۰۹:۳۰ – ۲۱:۳۰</p>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-1 text-[11px] font-bold rounded border border-neutral-300 dark:border-surfaceBorder">VISA</span>
+            <span class="px-2.5 py-1 text-[11px] font-bold rounded border border-neutral-300 dark:border-surfaceBorder">Mastercard</span>
+            <span class="px-2.5 py-1 text-[11px] font-bold rounded border border-neutral-300 dark:border-surfaceBorder">PayPal</span>
+            <span class="px-2.5 py-1 text-[11px] font-bold rounded border border-neutral-300 dark:border-surfaceBorder">Apple Pay</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 dark:text-neutral-400">
+        <p>© ۲۰۲۶ گلویینگ. تمامی حقوق محفوظ است.</p>
+        <div class="flex items-center gap-5">
+          <a href="#" class="hover:text-primary transition-colors">Instagram</a>
+          <a href="#" class="hover:text-primary transition-colors">TikTok</a>
+          <a href="#" class="hover:text-primary transition-colors">Pinterest</a>
+          <a href="#" class="hover:text-primary transition-colors">YouTube</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MOBILE MENU DRAWER ==================== -->
+  <div id="mobile-menu-overlay" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeMobileMenu()" class="backdrop-fade absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <div id="mobile-menu-panel" class="drawer-panel relative w-80 max-w-[85vw] h-full bg-white dark:bg-surfaceDark p-6 flex flex-col -translate-x-full shadow-2xl">
+      <div class="flex items-center justify-between pb-5 border-b border-neutral-200 dark:border-surfaceBorder">
+        <span class="text-xl font-bold tracking-[0.2em] uppercase">Glowing</span>
+        <button onclick="closeMobileMenu()" class="p-1.5 text-neutral-500 hover:text-primary">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-4 py-6 text-base font-semibold">
+        <a href="#hero" onclick="closeMobileMenu()" class="hover:text-primary">خانه</a>
+        <a href="#categories" onclick="closeMobileMenu()" class="hover:text-primary">دسته‌بندی‌ها</a>
+        <a href="#bestsellers" onclick="closeMobileMenu()" class="hover:text-primary">پرفروش‌ها</a>
+        <a href="#promo-banners" onclick="closeMobileMenu()" class="hover:text-primary">تخفیف‌ها</a>
+        <a href="#features" onclick="closeMobileMenu()" class="hover:text-primary">چرا گلویینگ</a>
+        <a href="#newsletter" onclick="closeMobileMenu()" class="hover:text-primary">خبرنامه</a>
+      </nav>
+      <div class="mt-auto pt-5 border-t border-neutral-200 dark:border-surfaceBorder">
+        <button onclick="closeMobileMenu(); openAuthModal();" class="w-full py-3 rounded-full bg-primary text-white text-sm font-semibold">ورود / Register</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SHOPPING CART DRAWER ==================== -->
+  <div id="cart-overlay" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeCart()" class="backdrop-fade absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <div id="cart-panel" class="drawer-panel absolute right-0 top-0 w-full max-w-md h-full bg-white dark:bg-surfaceDark flex flex-col translate-x-full shadow-2xl">
+      <!-- Header -->
+      <div class="p-6 border-b border-neutral-200 dark:border-surfaceBorder flex items-center justify-between">
+        <h3 class="text-lg font-semibold">سبد خرید</h3>
+        <button onclick="closeCart()" class="p-1.5 text-neutral-500 hover:text-primary">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- ارسال رایگان Progress -->
+      <div class="px-6 py-4 bg-cream dark:bg-obsidian/60 border-b border-neutral-200 dark:border-surfaceBorder">
+        <p id="shipping-text" class="text-xs font-medium mb-2 text-neutral-700 dark:text-neutral-300"></p>
+        <div class="w-full h-1.5 rounded-full bg-neutral-200 dark:bg-neutral-800 overflow-hidden">
+          <div id="shipping-bar" class="h-full bg-primary transition-all duration-500" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <!-- Cart Items -->
+      <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-5">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Cart Footer -->
+      <div class="p-6 border-t border-neutral-200 dark:border-surfaceBorder bg-cream/60 dark:bg-obsidian/60">
+        <div class="flex items-center justify-between text-base font-semibold mb-4">
+          <span>جمع کل</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <button onclick="showToast('Proceeding to secure checkout!', 'success'); closeCart();" class="w-full py-3.5 rounded-full bg-primary hover:bg-primary-light text-white text-sm font-semibold tracking-wide transition-colors">
+          پرداخت
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SEARCH OVERLAY ==================== -->
+  <div id="search-overlay" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeSearch()" class="backdrop-fade absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <div id="search-panel" class="drawer-panel relative w-full bg-white dark:bg-surfaceDark border-b border-neutral-200 dark:border-surfaceBorder shadow-2xl -translate-y-full">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+        <div class="flex items-center justify-between mb-5">
+          <h3 class="text-lg font-semibold">جستجوی محصولات</h3>
+          <button onclick="closeSearch()" class="p-1.5 text-neutral-500 hover:text-primary">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <input id="search-input" oninput="handleSearch(this.value)" type="text" placeholder="جستجو برای سرم، پاک‌کننده، مرطوب‌کننده..."
+               class="w-full px-5 py-3.5 rounded-full bg-cream dark:bg-obsidian border border-neutral-300 dark:border-surfaceBorder text-sm focus:outline-none focus:border-primary mb-6" />
+        <div id="search-results" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-72 overflow-y-auto">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== QUICK VIEW MODAL ==================== -->
+  <div id="quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeQuickView()" class="absolute inset-0 bg-black/65 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-2xl bg-white dark:bg-surfaceDark rounded-2xl overflow-hidden shadow-2xl grid grid-cols-1 sm:grid-cols-2">
+      <button onclick="closeQuickView()" class="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-white/80 dark:bg-obsidian/80 flex items-center justify-center hover:text-primary">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div class="aspect-square bg-neutral-100 dark:bg-obsidian">
+        <img id="qv-img" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-6 sm:p-8 flex flex-col justify-center">
+        <p id="qv-cat" class="text-xs font-bold uppercase tracking-widest text-primary mb-2"></p>
+        <h3 id="qv-name" class="text-2xl font-semibold mb-2"></h3>
+        <div class="flex items-center gap-3 mb-4">
+          <span id="qv-price" class="text-xl font-bold text-primary"></span>
+          <span id="qv-old-price" class="text-sm text-neutral-400 line-through"></span>
+        </div>
+        <p class="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed mb-6">
+          Formulated with cold-pressed botanicals and hyaluronic complexes to deeply hydrate, brighten, and restore skin radiance.
+        </p>
+        <button id="qv-add-btn" class="w-full py-3.5 rounded-full bg-primary hover:bg-primary-light text-white text-sm font-semibold transition-colors">
+          افزودن به سبد
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SIGN IN MODAL ==================== -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeAuthModal()" class="absolute inset-0 bg-black/65 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-md bg-white dark:bg-surfaceDark rounded-2xl p-8 shadow-2xl">
+      <button onclick="closeAuthModal()" class="absolute top-5 right-5 text-neutral-500 hover:text-primary">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <h3 class="text-2xl font-semibold mb-1">خوش آمدید</h3>
+      <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-6">برای دسترسی به علاقه‌مندی‌ها و سفارش‌ها وارد شوید.</p>
+      <form onsubmit="handleAuth(event)" class="space-y-4">
+        <input type="email" required placeholder="آدرس ایمیل" class="w-full px-4 py-3 rounded-xl bg-cream dark:bg-obsidian border border-neutral-300 dark:border-surfaceBorder text-sm focus:outline-none focus:border-primary" />
+        <input type="password" required placeholder="رمز عبور" class="w-full px-4 py-3 rounded-xl bg-cream dark:bg-obsidian border border-neutral-300 dark:border-surfaceBorder text-sm focus:outline-none focus:border-primary" />
+        <button type="submit" class="w-full py-3.5 rounded-full bg-primary hover:bg-primary-light text-white text-sm font-semibold transition-colors">ورود</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SONNER-STYLE TOAST CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ---------- PRODUCT CATALOG ----------
+    const products = [
+      { id: 1, name: "Scalp Moisturizing Cream", category: "moisturizers", price: 29.00, oldPrice: 39.00, badge: "Sale", rating: 5, image: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=600&q=80" },
+      { id: 2, name: "Enriched Hand & Body Wash", category: "body-care", price: 24.00, oldPrice: null, badge: "New", rating: 5, image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=80" },
+      { id: 3, name: "Shield Conditioner Serum", category: "serums", price: 32.00, oldPrice: 45.00, badge: "-28%", rating: 4, image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80" },
+      { id: 4, name: "Perfecting Facial Oil", category: "serums", price: 36.00, oldPrice: null, badge: null, rating: 5, image: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=600&q=80" },
+      { id: 5, name: "Supreme Botanical Cleanser", category: "cleansers", price: 22.00, oldPrice: 28.00, badge: "Sale", rating: 5, image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80" },
+      { id: 6, name: "Pearl Glow Eye Cream", category: "eye-care", price: 27.00, oldPrice: null, badge: "Hot", rating: 5, image: "https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?auto=format&fit=crop&w=600&q=80" },
+      { id: 7, name: "Hydro-Restore Night Cream", category: "moisturizers", price: 38.00, oldPrice: 48.00, badge: "Sale", rating: 4, image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=600&q=80" },
+      { id: 8, name: "Velvet Rose Body Scrub", category: "body-care", price: 19.00, oldPrice: null, badge: null, rating: 5, image: "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=600&q=80" }
+    ];
+
+    // ---------- APP STATE ----------
+    let cart = [
+      { ...products[0], qty: 1 },
+      { ...products[2], qty: 1 }
+    ];
+    let wishlist = [];
+    let currentSlide = 0;
+    let slideInterval;
+
+    // ---------- THEME MANAGEMENT ----------
+    function applyTheme(mode) {
+      const html = document.documentElement;
+      const isDark = mode === 'dark' || (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      html.classList.toggle('dark', isDark);
+      html.setAttribute('data-bs-theme', isDark ? 'dark' : 'light');
+
+      const sunPath = '<circle cx="12" cy="12" r="5"/><path stroke="currentColor" stroke-width="2" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
+      const moonPath = '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>';
+      const iconDesktop = document.getElementById('theme-icon-desktop');
+      const iconMobile = document.getElementById('theme-icon-mobile');
+      if (iconDesktop) iconDesktop.innerHTML = isDark ? moonPath : sunPath;
+      if (iconMobile) iconMobile.innerHTML = isDark ? moonPath : sunPath;
+    }
+
+    function setTheme(mode) {
+      localStorage.setItem('glowing-theme', mode);
+      applyTheme(mode);
+      document.getElementById('theme-menu').classList.add('hidden');
+      showToast('Theme switched to ' + mode.charAt(0).toUpperCase() + mode.slice(1) + ' mode', 'info');
+    }
+
+    function cycleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      setTheme(isDark ? 'light' : 'dark');
+    }
+
+    function toggleThemeMenu(e) {
+      e.stopPropagation();
+      document.getElementById('theme-menu').classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', () => {
+      const menu = document.getElementById('theme-menu');
+      if (menu) menu.classList.add('hidden');
+    });
+
+    // ---------- HERO SLIDER ----------
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-dot');
+
+    function goToSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+      dots.forEach((d, i) => {
+        if (i === currentSlide) {
+          d.classList.add('w-8', 'bg-primary');
+          d.classList.remove('w-2.5', 'bg-neutral-400/70');
+        } else {
+          d.classList.remove('w-8', 'bg-primary');
+          d.classList.add('w-2.5', 'bg-neutral-400/70');
+        }
+      });
+      resetSlideTimer();
+    }
+    function nextSlide() { goToSlide(currentSlide + 1); }
+    function prevSlide() { goToSlide(currentSlide - 1); }
+    function resetSlideTimer() {
+      clearInterval(slideInterval);
+      slideInterval = setInterval(nextSlide, 6500);
+    }
+
+    // ---------- RENDER PRODUCTS ----------
+    function renderProducts(list) {
+      const grid = document.getElementById('product-grid');
+      grid.innerHTML = list.map(p => {
+        const wished = wishlist.includes(p.id);
+        const stars = '★'.repeat(p.rating) + '☆'.repeat(5 - p.rating);
+        return `
+          <div class="product-card group bg-white dark:bg-surfaceDark rounded-2xl overflow-hidden border border-neutral-200/70 dark:border-surfaceBorder transition-shadow hover:shadow-xl">
+            <div class="relative aspect-[4/5] overflow-hidden bg-neutral-100 dark:bg-obsidian">
+              <img src="${p.image}" alt="${p.name}" class="product-img w-full h-full object-cover transition-transform duration-500" />
+              ${p.badge ? `<span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-primary text-white text-[11px] font-bold uppercase tracking-wider">${p.badge}</span>` : ''}
+              
+              <!-- Hover Quick Actions -->
+              <div class="product-actions absolute bottom-4 inset-x-4 flex items-center justify-center gap-2.5">
+                <button onclick="addToCart(${p.id})" class="flex-1 py-2.5 px-3 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-xs font-bold hover:bg-primary dark:hover:bg-primary dark:hover:text-white transition-colors shadow-lg">
+                  افزودن به سبد
+                </button>
+                <button onclick="toggleWishlist(${p.id})" class="w-10 h-10 rounded-full bg-white dark:bg-obsidian text-neutral-900 dark:text-white flex items-center justify-center hover:text-primary shadow-lg transition-colors" title="Wishlist">
+                  <svg class="w-4 h-4 ${wished ? 'fill-primary text-primary' : ''}" fill="${wished ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
+                </button>
+                <button onclick="openQuickView(${p.id})" class="w-10 h-10 rounded-full bg-white dark:bg-obsidian text-neutral-900 dark:text-white flex items-center justify-center hover:text-primary shadow-lg transition-colors" title="Quick View">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="p-5 text-center">
+              <div class="text-xs text-amber-400 tracking-widest mb-1.5">${stars}</div>
+              <h3 class="font-semibold text-[15px] text-neutral-900 dark:text-white mb-1.5">${p.name}</h3>
+              <div class="flex items-center justify-center gap-2 text-sm">
+                ${p.oldPrice ? `<span class="text-neutral-400 line-through">$${p.oldPrice.toFixed(2)}</span>` : ''}
+                <span class="font-bold text-neutral-900 dark:text-white">$${p.price.toFixed(2)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterProducts(cat) {
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.add('bg-primary', 'text-white');
+          btn.classList.remove('text-neutral-600', 'dark:text-neutral-300');
+        } else {
+          btn.classList.remove('bg-primary', 'text-white');
+          btn.classList.add('text-neutral-600', 'dark:text-neutral-300');
+        }
+      });
+      renderProducts(cat === 'all' ? products : products.filter(p => p.category === cat));
+    }
+
+    // ---------- CART LOGIC ----------
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      document.getElementById('cart-badge').textContent = totalItems;
+      document.getElementById('cart-badge-mobile').textContent = totalItems;
+      document.getElementById('cart-subtotal').textContent = '$' + subtotal.toFixed(2);
+
+      // ارسال رایگان Bar ($50)
+      const shippingBar = document.getElementById('shipping-bar');
+      const shippingText = document.getElementById('shipping-text');
+      const threshold = 50;
+      const pct = Math.min(100, (subtotal / threshold) * 100);
+      shippingBar.style.width = pct + '%';
+      if (subtotal >= threshold) {
+        shippingText.innerHTML = '🎉 Congratulations! You unlocked <strong class="text-primary">Free U.S. Shipping</strong>';
+      } else {
+        shippingText.innerHTML = `Add <strong>$${(threshold - subtotal).toFixed(2)}</strong> more for <strong>Free U.S. Shipping</strong>`;
+      }
+
+      const container = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="text-center py-12 text-neutral-500 text-sm">سبد خرید شما خالی است.</div>`;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex gap-4">
+          <img src="${item.image}" alt="${item.name}" class="w-20 h-24 rounded-xl object-cover bg-neutral-100 dark:bg-obsidian" />
+          <div class="flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between gap-2">
+                <h4 class="font-semibold text-sm leading-snug">${item.name}</h4>
+                <button onclick="removeFromCart(${item.id})" class="text-neutral-400 hover:text-red-500 text-xs">Remove</button>
+              </div>
+              <p class="text-sm font-bold text-primary mt-1">$${item.price.toFixed(2)}</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="inline-flex items-center border border-neutral-300 dark:border-surfaceBorder rounded-full">
+                <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 flex items-center justify-center text-sm hover:text-primary">−</button>
+                <span class="w-6 text-center text-xs font-semibold">${item.qty}</span>
+                <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 flex items-center justify-center text-sm hover:text-primary">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      const existing = cart.find(i => i.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`Added "${product.name}" to bag`, 'success');
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+      showToast('Item removed from bag', 'info');
+    }
+
+    // ---------- WISHLIST ----------
+    function toggleWishlist(id) {
+      const product = products.find(p => p.id === id);
+      if (wishlist.includes(id)) {
+        wishlist = wishlist.filter(w => w !== id);
+        showToast(`Removed "${product.name}" from wishlist`, 'info');
+      } else {
+        wishlist.push(id);
+        showToast(`Saved "${product.name}" to wishlist`, 'success');
+      }
+      document.getElementById('wishlist-badge').textContent = wishlist.length;
+      renderProducts(products);
+    }
+
+    // ---------- DRAWERS & MODALS ----------
+    function openCart() {
+      const overlay = document.getElementById('cart-overlay');
+      const panel = document.getElementById('cart-panel');
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => panel.classList.remove('translate-x-full'));
+    }
+    function closeCart() {
+      const overlay = document.getElementById('cart-overlay');
+      const panel = document.getElementById('cart-panel');
+      panel.classList.add('translate-x-full');
+      setTimeout(() => overlay.classList.add('hidden'), 300);
+    }
+
+    function openMobileMenu() {
+      const overlay = document.getElementById('mobile-menu-overlay');
+      const panel = document.getElementById('mobile-menu-panel');
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => panel.classList.remove('-translate-x-full'));
+    }
+    function closeMobileMenu() {
+      const overlay = document.getElementById('mobile-menu-overlay');
+      const panel = document.getElementById('mobile-menu-panel');
+      panel.classList.add('-translate-x-full');
+      setTimeout(() => overlay.classList.add('hidden'), 300);
+    }
+
+    function openSearch() {
+      const overlay = document.getElementById('search-overlay');
+      const panel = document.getElementById('search-panel');
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        panel.classList.remove('-translate-y-full');
+        document.getElementById('search-input').focus();
+      });
+      handleSearch('');
+    }
+    function closeSearch() {
+      const overlay = document.getElementById('search-overlay');
+      const panel = document.getElementById('search-panel');
+      panel.classList.add('-translate-y-full');
+      setTimeout(() => overlay.classList.add('hidden'), 300);
+    }
+    function handleSearch(query) {
+      const q = query.trim().toLowerCase();
+      const matches = products.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+      document.getElementById('search-results').innerHTML = matches.length ? matches.map(p => `
+        <div class="flex items-center gap-3 p-2.5 rounded-xl bg-cream dark:bg-obsidian border border-neutral-200 dark:border-surfaceBorder">
+          <img src="${p.image}" alt="${p.name}" class="w-12 h-14 rounded-lg object-cover" />
+          <div class="flex-1 min-w-0">
+            <h4 class="text-sm font-semibold truncate">${p.name}</h4>
+            <p class="text-xs text-primary font-bold">$${p.price.toFixed(2)}</p>
+          </div>
+          <button onclick="addToCart(${p.id}); closeSearch();" class="px-3 py-1.5 rounded-full bg-primary text-white text-xs font-semibold hover:bg-primary-light">Add</button>
+        </div>
+      `).join('') : `<p class="text-sm text-neutral-500 col-span-2 text-center py-6">No products found for "${query}".</p>`;
+    }
+
+    function openQuickView(id) {
+      const p = products.find(x => x.id === id);
+      document.getElementById('qv-img').src = p.image;
+      document.getElementById('qv-cat').textContent = p.category.replace('-', ' ');
+      document.getElementById('qv-name').textContent = p.name;
+      document.getElementById('qv-price').textContent = '$' + p.price.toFixed(2);
+      document.getElementById('qv-old-price').textContent = p.oldPrice ? '$' + p.oldPrice.toFixed(2) : '';
+      document.getElementById('qv-add-btn').onclick = () => { addToCart(p.id); closeQuickView(); };
+      const modal = document.getElementById('quickview-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeQuickView() {
+      const modal = document.getElementById('quickview-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    function handleAuth(e) {
+      e.preventDefault();
+      closeAuthModal();
+      showToast('Signed in successfully!', 'success');
+    }
+    function handleخبرنامه(e) {
+      e.preventDefault();
+      document.getElementById('newsletter-email').value = '';
+      showToast('Thank you for subscribing to Glowing!', 'success');
+    }
+
+    // ---------- SONNER-STYLE TOAST NOTIFICATIONS ----------
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderColor = type === 'success' ? 'border-primary' : 'border-neutral-300 dark:border-surfaceBorder';
+      toast.className = `toast-enter pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-xl bg-white dark:bg-surfaceDark border ${borderColor} shadow-2xl text-sm font-medium text-neutral-900 dark:text-white`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${type === 'success' ? 'bg-primary' : 'bg-amber-400'} shrink-0"></span>
+        <span class="flex-1">${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.remove('toast-enter');
+        toast.classList.add('toast-exit');
+        setTimeout(() => toast.remove(), 250);
+      }, 3000);
+    }
+
+    // ---------- INIT ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem('glowing-theme') || 'dark';
+      applyTheme(savedTheme);
+      renderProducts(products);
+      updateCartUI();
+      resetSlideTimer();
+    });
+  </script>
+</body>
+</html>
